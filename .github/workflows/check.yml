@@ -1,0 +1,16 @@
+name: Verify lab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-16 postgresql-client-16 libpq-dev
+      - run: ./drill.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: execution-plans
+          path: runs/
